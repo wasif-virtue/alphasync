@@ -1,36 +1,40 @@
+
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
-
-const navigation = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Industries", href: "#industries" },
-  { label: "Contact", href: "#contact" },
-];
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { siteConfig } from "@/lib/site-config";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isHomePage = pathname === "/";
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="brand"
-          aria-label="AlphaSync 360 Solutions home"
-          onClick={() => setMenuOpen(false)}
+          aria-label={`${siteConfig.name} home`}
+          onClick={closeMenu}
         >
           <Image
             src="/images/alphasync-logo.webp"
-            alt="AlphaSync 360 Solutions"
+            alt={siteConfig.name}
             width={500}
             height={500}
             className="brand-logo"
             priority
           />
-        </a>
+        </Link>
 
         <button
           className="menu-toggle"
@@ -50,23 +54,25 @@ export default function SiteHeader() {
           className={`primary-navigation ${menuOpen ? "is-open" : ""}`}
           aria-label="Main navigation"
         >
-          {navigation.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
+          {siteConfig.navigation
+            .filter((item) => item.label !== "Contact")
+            .map((item) => (
+              <Link
+                key={item.label}
+                href={isHomePage ? item.homeHref : item.href}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </Link>
+            ))}
 
-          <a
-            href="#contact"
+          <Link
+            href={isHomePage ? "#contact" : "/contact"}
             className="button button-small button-primary nav-cta"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenu}
           >
             Let&apos;s Talk <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
