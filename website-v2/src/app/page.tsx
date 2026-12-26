@@ -54,33 +54,55 @@ export default function Home() {
 
       <main>
         <section className="hero" id="home">
-          <div className="container">
-            <div className="hero-content">
-              <span className="eyebrow">
-                Technology. Innovation. Progress.
-              </span>
+  <div className="hero-grid-pattern" aria-hidden="true" />
 
-              <h1>
-                Building technology for a <span>smarter future.</span>
-              </h1>
+  <div className="container hero-layout">
+    <div className="hero-content">
+      <span className="eyebrow">
+        <span className="status-dot" />
+        TECHNOLOGY · INNOVATION · GLOBAL CONNECTIVITY
+      </span>
 
-              <p className="hero-description">
-                We help organizations move forward through digital solutions,
-                software development and emerging technologies.
-              </p>
+      <h1>
+        Engineering a
+        <span> smarter digital future.</span>
+      </h1>
 
-              <div className="hero-actions">
-                <a href="#services" className="button button-primary">
-                  Explore our services <span aria-hidden="true">↗</span>
-                </a>
+      <p className="hero-description">
+        We help organizations move forward through intelligent
+        technology, digital solutions, software development and
+        emerging innovations.
+      </p>
 
-                <a href="#about" className="button button-outline">
-                  Discover AlphaSync
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div className="hero-actions">
+        <a href="#services" className="button button-primary">
+          Explore our solutions <span aria-hidden="true">↗</span>
+        </a>
+
+        <a href="#about" className="button button-outline">
+          Discover AlphaSync
+        </a>
+      </div>
+
+      <div className="hero-caption">
+        <span>360° TECHNOLOGY APPROACH</span>
+        <span>BUILT FOR WHAT&apos;S NEXT</span>
+      </div>
+    </div>
+
+    <div className="hero-visual" aria-hidden="true">
+      <div className="orbit orbit-one" />
+      <div className="orbit orbit-two" />
+      <div className="orbit orbit-three" />
+      <div className="globe-core">
+        <span>AS</span>
+        <small>360°</small>
+      </div>
+      <span className="orbit-label orbit-label-top">GLOBAL</span>
+      <span className="orbit-label orbit-label-bottom">CONNECTED</span>
+    </div>
+  </div>
+</section>
 
         <section className="section" id="about">
           <div className="container about-grid">

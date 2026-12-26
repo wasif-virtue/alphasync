@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 const navigation = [
   { label: "About", href: "#about" },
@@ -18,11 +19,17 @@ export default function SiteHeader() {
         <a
           href="#home"
           className="brand"
-          aria-label="AlphaSync home"
+          aria-label="AlphaSync 360 Solutions home"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="brand-mark">A</span>
-          <span className="brand-name">AlphaSync 360 Solutions</span>
+          <Image
+            src="/images/alphasync-logo.webp"
+            alt="AlphaSync 360 Solutions"
+            width={500}
+            height={500}
+            className="brand-logo"
+            priority
+          />
         </a>
 
         <button
@@ -58,7 +65,7 @@ export default function SiteHeader() {
             className="button button-small button-primary nav-cta"
             onClick={() => setMenuOpen(false)}
           >
-            Let's Talk <span aria-hidden="true">↗</span>
+            Let&apos;s Talk <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>

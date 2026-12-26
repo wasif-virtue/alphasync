@@ -13,12 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "AlphaSync 360 Solutions | Technology & Digital Innovation",
-    template: "%s | AlphaSync",
-  },
-  description:
-    "Explore AlphaSync's technology, software development and digital learning solutions.",
+  title: "AlphaSync 360 Solutions",
+  description: "Technology solutions for a connected future.",
 };
 
 export default function RootLayout({
@@ -27,11 +23,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }
