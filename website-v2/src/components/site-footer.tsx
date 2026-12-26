@@ -1,24 +1,38 @@
+
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { siteConfig } from "@/lib/site-config";
+
 const currentYear = new Date().getFullYear();
 
 export default function SiteFooter() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
+  const footerNavigation = siteConfig.navigation.filter(
+    (item) => item.label !== "Contact"
+  );
+
   return (
     <footer className="site-footer">
       <div className="container footer-main">
         <div className="footer-brand">
-          <a
-  href="#home"
-  className="brand footer-brand-logo"
-  aria-label="AlphaSync 360 Solutions home"
->
-  <Image
-    src="/images/alphasync-logo.webp"
-    alt="AlphaSync 360 Solutions"
-    width={500}
-    height={500}
-    className="brand-logo footer-logo"
-  />
-</a>
+          <Link
+            href="/"
+            className="brand footer-brand-logo"
+            aria-label={`${siteConfig.name} home`}
+          >
+            <Image
+              src="/images/alphasync-logo.webp"
+              alt={siteConfig.name}
+              width={500}
+              height={500}
+              className="brand-logo footer-logo"
+            />
+          </Link>
 
           <p>
             Building dependable digital experiences and technology solutions
@@ -29,15 +43,29 @@ export default function SiteFooter() {
         <div className="footer-links">
           <div>
             <h3>Explore</h3>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#industries">Industries</a>
+
+            {footerNavigation.map((item) => (
+              <Link
+                key={item.label}
+                href={isHomePage ? item.homeHref : item.href}
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
           <div>
             <h3>Connect</h3>
-            <a href="#contact">Contact</a>
-            <a href="https://vle.alphasync.us/" target="_blank" rel="noreferrer">
+
+            <Link href={isHomePage ? "#contact" : "/contact"}>
+              Contact
+            </Link>
+
+            <a
+              href="https://vle.alphasync.us/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Learning Portal
             </a>
           </div>
@@ -45,8 +73,11 @@ export default function SiteFooter() {
       </div>
 
       <div className="container footer-bottom">
-        <p>© {currentYear} AlphaSync 360 Solutions. All rights reserved.</p>
-        <a href="/privacy-policy/">Privacy Policy</a>
+        <p>
+          © {currentYear} {siteConfig.name}. All rights reserved.
+        </p>
+
+        <Link href="/privacy-policy">Privacy Policy</Link>
       </div>
     </footer>
   );
