@@ -4,14 +4,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = usePathname();
-
-  const isHomePage = pathname === "/";
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -59,7 +55,7 @@ export default function SiteHeader() {
             .map((item) => (
               <Link
                 key={item.label}
-                href={isHomePage ? item.homeHref : item.href}
+                href={item.href}
                 onClick={closeMenu}
               >
                 {item.label}
@@ -67,11 +63,11 @@ export default function SiteHeader() {
             ))}
 
           <Link
-            href={isHomePage ? "#contact" : "/contact"}
+            href="/contact"
             className="button button-small button-primary nav-cta"
             onClick={closeMenu}
           >
-            Let&apos;s Talk <span aria-hidden="true">↗</span>
+            Let's Talk <span aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>
