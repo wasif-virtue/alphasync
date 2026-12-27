@@ -22,11 +22,11 @@ export default function HeroSection() {
           </p>
 
           <div className="hero-actions">
-            <Button href="#services" variant="primary">
+            <Button href="/services" variant="primary">
               Explore our solutions <span aria-hidden="true">↗</span>
             </Button>
 
-            <Button href="#about" variant="outline">
+            <Button href="/about" variant="outline">
               Discover AlphaSync
             </Button>
           </div>
