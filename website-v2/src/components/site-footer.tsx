@@ -1,17 +1,11 @@
 
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 
 const currentYear = new Date().getFullYear();
 
 export default function SiteFooter() {
-  const pathname = usePathname();
-  const isHomePage = pathname === "/";
-
   const footerNavigation = siteConfig.navigation.filter(
     (item) => item.label !== "Contact"
   );
@@ -45,10 +39,7 @@ export default function SiteFooter() {
             <h3>Explore</h3>
 
             {footerNavigation.map((item) => (
-              <Link
-                key={item.label}
-                href={isHomePage ? item.homeHref : item.href}
-              >
+              <Link key={item.label} href={item.href}>
                 {item.label}
               </Link>
             ))}
@@ -57,9 +48,7 @@ export default function SiteFooter() {
           <div>
             <h3>Connect</h3>
 
-            <Link href={isHomePage ? "#contact" : "/contact"}>
-              Contact
-            </Link>
+            <Link href="/contact">Contact</Link>
 
             <a
               href="https://vle.alphasync.us/"
