@@ -1,17 +1,23 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const closeMenu = () => {
     setMenuOpen(false);
   };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <header className="site-header">
@@ -67,7 +73,7 @@ export default function SiteHeader() {
             className="button button-small button-primary nav-cta"
             onClick={closeMenu}
           >
-            Let's Talk <span aria-hidden="true">↗</span>
+            Let&apos;s Talk <span aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>
