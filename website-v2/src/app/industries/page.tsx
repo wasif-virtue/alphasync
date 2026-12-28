@@ -21,7 +21,7 @@ export default function IndustriesPage() {
       <main>
         <IndustryDetails />
 
-        <section className="section">
+        <section className="section grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="container">
             <div className="contact-content">
               <SectionHeading
@@ -35,6 +35,9 @@ export default function IndustriesPage() {
                 <span aria-hidden="true">↗</span>
               </Button>
             </div>
+          </div>
+          <div className="relative">
+            <img src="/images/CTA.png" alt="AlphaSync technology and innovation" className="w-full h-105 object-cover rounded-2xl" />
           </div>
         </section>
       </main>
