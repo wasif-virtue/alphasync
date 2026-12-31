@@ -38,7 +38,13 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="relative">
-            <img src="/images/about.png" alt="AlphaSync technology and innovation" className="w-full h-105 object-cover rounded-2xl" />
+            <Image
+  src="/images/about.png"
+  alt="AlphaSync technology and innovation"
+  width={1200}
+  height={800}
+  className="w-full h-105 object-cover rounded-2xl"
+/>
           </div>
         </section>
 

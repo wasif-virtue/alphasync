@@ -1,4 +1,3 @@
-import { title } from "process";
 
 export const company = {
   name: "AlphaSync 360 Solutions",
