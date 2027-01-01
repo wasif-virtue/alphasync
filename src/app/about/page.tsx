@@ -224,7 +224,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="relative">
-            <img src="/images/CTA.png" alt="AlphaSync technology and innovation" className="w-full h-105 object-cover rounded-2xl" />
+            <Image src="/images/CTA.png" alt="AlphaSync technology and innovation" className="w-full h-105 object-cover rounded-2xl" />
           </div>
         </section>
       </main>
